@@ -2,9 +2,8 @@ package utb.fai.soapservice.Model;
 
 import java.util.List;
 
-import com.example.book_web_service.Author;
-
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,11 +19,14 @@ import jakarta.persistence.Table;
 public class AuthorPersistent {
 
     @Id
+    @Column(name="id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name="name")
     private String name;
 
+    @Column(name="surname")
     private String surname;
 
     @OneToMany(mappedBy="author", cascade= CascadeType.ALL)
