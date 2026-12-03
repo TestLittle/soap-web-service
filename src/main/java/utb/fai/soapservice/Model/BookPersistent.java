@@ -1,5 +1,6 @@
 package utb.fai.soapservice.Model;
 
+import com.example.book_web_service.Book;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;

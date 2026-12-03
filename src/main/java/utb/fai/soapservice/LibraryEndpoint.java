@@ -16,8 +16,8 @@ import com.example.book_web_service.GetBookRequest;
 import com.example.book_web_service.GetBookResponse;
 
 // nutne nejdrive nadefinovat CreateBookRequest a Reponse v books.xsd aby se tridy vygenerovali a import byl funkci
-//import com.example.book_web_service.CreateBookRequest;
-//import com.example.book_web_service.CreateBookResponse;
+import com.example.book_web_service.CreateBookRequest;
+import com.example.book_web_service.CreateBookResponse;
 
 
 @Endpoint
@@ -34,14 +34,17 @@ public class LibraryEndpoint {
         response.setBook(toBook(libraryService.getBook(request.getBookId())));
         return response;
     }
-/* 
+
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "createBookRequest")
     @ResponsePayload
     public CreateBookResponse createBook(@RequestPayload CreateBookRequest request) {
-        // TODO: implement createBook
-        return null;
+        AuthorPersistent authorP = libraryService.getAuthor(request.getBook().getAuthorID());
+        CreateBookResponse response = new CreateBookResponse();
+        BookPersistent bookP = new BookPersistent(request.getBook().getTitle(), authorP);
+        response.setBook(toBook(libraryService.createBook(bookP)));
+        return response;
     }
-*/
+
     // TODO: define this requests updateBookRequest, deleteBookRequest, getAuthorRequest, createAuthorRequest, deleteAuthorRequest
 
     private static Book toBook(BookPersistent persistentBook){

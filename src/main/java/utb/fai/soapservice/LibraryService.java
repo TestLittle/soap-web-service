@@ -1,8 +1,9 @@
 package utb.fai.soapservice;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
+import org.springframework.web.server.ResponseStatusException;
 
 import utb.fai.soapservice.Model.AuthorPersistent;
 import utb.fai.soapservice.Model.BookPersistent;
@@ -22,26 +23,33 @@ public class LibraryService {
     private AuthorRepository authorRepository;
 
     public AuthorPersistent getAuthor(long authorId) {
-        return null;
+        return this.authorRepository.findById(authorId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     public BookPersistent getBook(long bookId) {
-        return null;
+        return this.bookRepository.findById(bookId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     public BookPersistent createBook(BookPersistent book) {
-        return null;
+        if(book != null){
+            this.bookRepository.save(book);
+        }
+        return book;
     }
 
     public void deleteBook(long bookId) {
-        
+        this.bookRepository.deleteById(bookId);
     }
 
     public AuthorPersistent createAuthor(AuthorPersistent author) {
-        return null;
+        if(author != null){
+            this.authorRepository.save(author);
+        }
+        return author;
     }
 
-    public void deleteAuthor(long authorId) {   
+    public void deleteAuthor(long authorId) {
+        this.authorRepository.deleteById(authorId);
     }
 
 }

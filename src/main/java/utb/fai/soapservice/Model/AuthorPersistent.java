@@ -2,6 +2,8 @@ package utb.fai.soapservice.Model;
 
 import java.util.List;
 
+import com.example.book_web_service.Author;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -57,5 +59,4 @@ public class AuthorPersistent {
     public void setSurname(String surname) {
         this.surname = surname;
     }
-
 }
