@@ -26,14 +26,15 @@ public class LibraryEndpoint {
 
     @Autowired
     private LibraryService libraryService;
-/* 
+
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "getBookRequest")
     @ResponsePayload
     public GetBookResponse getBook(@RequestPayload GetBookRequest request) {
-        // TODO: implement getBook
-        return null;
+        GetBookResponse response = new GetBookResponse();
+        response.setBook(toBook(libraryService.getBook(request.getBookId())));
+        return response;
     }
-
+/* 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "createBookRequest")
     @ResponsePayload
     public CreateBookResponse createBook(@RequestPayload CreateBookRequest request) {
@@ -43,4 +44,11 @@ public class LibraryEndpoint {
 */
     // TODO: define this requests updateBookRequest, deleteBookRequest, getAuthorRequest, createAuthorRequest, deleteAuthorRequest
 
+    private static Book toBook(BookPersistent persistentBook){
+        Book book = new Book();
+        book.setId(persistentBook.getId());
+        book.setTitle(persistentBook.getTitle());
+        book.setAuthorID(persistentBook.getAuthorId());
+        return book;
+    }
 }

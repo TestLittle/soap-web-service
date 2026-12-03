@@ -53,6 +53,10 @@ public class BookPersistent {
         return author;
     }
 
+    public Long getAuthorId(){
+        return author.getId();
+    }
+
     public void setAuthor(AuthorPersistent author) {
         this.author = author;
     }
