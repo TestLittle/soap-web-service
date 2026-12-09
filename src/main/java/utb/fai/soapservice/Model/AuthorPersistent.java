@@ -34,8 +34,7 @@ public class AuthorPersistent {
 
     public AuthorPersistent(){}
 
-    public AuthorPersistent(/*Long id,*/ String name, String surname){
-        //this.id = id;
+    public AuthorPersistent(String name, String surname){
         this.name = name;
         this.surname = surname;
     }

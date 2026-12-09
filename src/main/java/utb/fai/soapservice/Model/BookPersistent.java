@@ -31,8 +31,7 @@ public class BookPersistent {
 
     public BookPersistent(){}
 
-    public BookPersistent(/*Long id,*/ String title, AuthorPersistent author){
-        //this.id = id;
+    public BookPersistent(String title, AuthorPersistent author){
         this.title = title;
         this.author = author;
     }

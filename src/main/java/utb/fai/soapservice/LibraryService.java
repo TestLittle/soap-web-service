@@ -38,8 +38,9 @@ public class LibraryService {
     }
 
     public BookPersistent updateBook(BookPersistent bookRequest, long bookId){
+        boolean isValid = validateBook(bookRequest.getTitle(), bookRequest.getAuthor());
         BookPersistent book = getBook(bookId);
-        if(book != null){
+        if(book != null && isValid){
             book.setTitle(bookRequest.getTitle());
             book.setAuthor(bookRequest.getAuthor());
             this.bookRepository.save(book);
@@ -57,7 +58,8 @@ public class LibraryService {
     }
 
     public AuthorPersistent createAuthor(AuthorPersistent author) {
-        if(author != null){
+        boolean isValid = validateAuthor(author.getName(), author.getSurname());
+        if(author != null && isValid){
             this.authorRepository.save(author);
         }
         return author;
@@ -70,6 +72,20 @@ public class LibraryService {
         }else{
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
+    }
+
+    private boolean validateAuthor(String name, String surname){
+        if(!name.isEmpty() && !surname.isEmpty() && !name.contains(" ") && !surname.contains(" ")){
+            return true;
+        }
+        return false;
+    }
+
+    private boolean validateBook(String title, AuthorPersistent author){
+        if(!title.isEmpty() && validateAuthor(author.getName(), author.getSurname())){
+            return true;
+        }
+        return false;
     }
 
 }
