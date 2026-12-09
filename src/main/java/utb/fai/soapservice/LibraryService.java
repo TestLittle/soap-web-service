@@ -37,6 +37,13 @@ public class LibraryService {
         return book;
     }
 
+    public BookPersistent updateBook(BookPersistent book){
+        if(book != null){
+            this.bookRepository.save(book);
+        }
+        return book;
+    }
+
     public void deleteBook(long bookId) {
         this.bookRepository.deleteById(bookId);
     }
