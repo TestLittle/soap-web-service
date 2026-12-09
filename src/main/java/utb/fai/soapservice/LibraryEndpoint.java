@@ -64,6 +64,7 @@ public class LibraryEndpoint {
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "deleteBookRequest")
+    @ResponsePayload
     public DeleteBookResponse deleteBook(@RequestPayload DeleteBookRequest request){
         DeleteBookResponse response = new DeleteBookResponse();
         libraryService.deleteBook(request.getBookId());
@@ -72,6 +73,7 @@ public class LibraryEndpoint {
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "getAuthorRequest")
+    @ResponsePayload
     public GetAuthorResponse getAuthor(@RequestPayload GetAuthorRequest request){
         GetAuthorResponse response = new GetAuthorResponse();
         response.setAuthor(toAuthor(libraryService.getAuthor(request.getAuthorId())));
@@ -79,6 +81,7 @@ public class LibraryEndpoint {
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "createAuthorRequest")
+    @ResponsePayload
     public CreateAuthorResponse createAuthor(@RequestPayload CreateAuthorRequest request){
         CreateAuthorResponse response = new CreateAuthorResponse();
         AuthorPersistent author = new AuthorPersistent(request.getAuthor().getName(), request.getAuthor().getSurname());
@@ -87,6 +90,7 @@ public class LibraryEndpoint {
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "deleteAuthorRequest")
+    @ResponsePayload
     public DeleteAuthorResponse deleteAuthor(@RequestPayload DeleteAuthorRequest request){
         DeleteAuthorResponse response = new DeleteAuthorResponse();
         libraryService.deleteAuthor(request.getAuthorId());
