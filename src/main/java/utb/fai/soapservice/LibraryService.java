@@ -37,8 +37,11 @@ public class LibraryService {
         return book;
     }
 
-    public BookPersistent updateBook(BookPersistent book){
+    public BookPersistent updateBook(BookPersistent bookRequest, long bookId){
+        BookPersistent book = getBook(bookId);
         if(book != null){
+            book.setTitle(bookRequest.getTitle());
+            book.setAuthor(bookRequest.getAuthor());
             this.bookRepository.save(book);
         }
         return book;

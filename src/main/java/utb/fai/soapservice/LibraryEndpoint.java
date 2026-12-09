@@ -56,9 +56,10 @@ public class LibraryEndpoint {
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "updateBookRequest")
     @ResponsePayload
     public UpdateBookResponse updateBook(@RequestPayload UpdateBookRequest request){
-        BookPersistent book = libraryService.getBook(request.getBookId());
         UpdateBookResponse response = new UpdateBookResponse();
-        response.setBook(toBook(libraryService.updateBook(book)));
+        AuthorPersistent author = libraryService.getAuthor(request.getBook().getAuthorID());
+        BookPersistent bookRequest = new BookPersistent(request.getBook().getTitle(), author);
+        response.setBook(toBook(libraryService.updateBook(bookRequest, request.getBookId())));
         return response;
     }
 
