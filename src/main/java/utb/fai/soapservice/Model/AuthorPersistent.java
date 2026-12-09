@@ -32,6 +32,8 @@ public class AuthorPersistent {
     @OneToMany(mappedBy="author", cascade= CascadeType.ALL)
     private List<BookPersistent> books;
 
+    public AuthorPersistent(){}
+
     public AuthorPersistent(/*Long id,*/ String name, String surname){
         //this.id = id;
         this.name = name;

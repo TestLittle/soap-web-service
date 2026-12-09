@@ -1,6 +1,5 @@
 package utb.fai.soapservice.Model;
 
-import com.example.book_web_service.Book;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -29,6 +28,8 @@ public class BookPersistent {
     @ManyToOne
     @JsonIgnore
     private AuthorPersistent author;
+
+    public BookPersistent(){}
 
     public BookPersistent(/*Long id,*/ String title, AuthorPersistent author){
         //this.id = id;

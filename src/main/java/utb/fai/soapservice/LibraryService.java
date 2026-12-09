@@ -45,7 +45,12 @@ public class LibraryService {
     }
 
     public void deleteBook(long bookId) {
-        this.bookRepository.deleteById(bookId);
+        boolean bookExists = this.bookRepository.existsById(bookId);
+        if(bookExists){
+            this.bookRepository.deleteById(bookId);
+        }else{
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
     }
 
     public AuthorPersistent createAuthor(AuthorPersistent author) {
@@ -56,7 +61,12 @@ public class LibraryService {
     }
 
     public void deleteAuthor(long authorId) {
-        this.authorRepository.deleteById(authorId);
+        boolean authorExists = this.authorRepository.existsById(authorId);
+        if(authorExists){
+            this.authorRepository.deleteById(authorId);
+        }else{
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
     }
 
 }
