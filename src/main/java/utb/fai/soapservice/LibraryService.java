@@ -31,7 +31,8 @@ public class LibraryService {
     }
 
     public BookPersistent createBook(BookPersistent book) {
-        if(book != null){
+        boolean isValid = validateBook(book.getTitle(), book.getAuthor());
+        if(book != null && isValid){
             this.bookRepository.save(book);
         }
         return book;
